@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIK TAK... | Official Egypt Collection 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;700&family=Cinzel:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.5);
+            --gold-light: rgba(212, 175, 55, 0.2);
+            --bg-dark: #050505;
+            --card-bg: #0f0f0f;
+            --text-gray: #a0a0a0;
+            --red-offer: #ff4d4d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { background: var(--bg-dark); color: #fff; font-family: 'Cairo', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+       
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: rgba(0,0,0,0.98);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid #1a1a1a; backdrop-filter: blur(10px);
+        }
+        .logo { 
+            font-family: 'Cinzel', serif; color: var(--gold); font-size: 28px; letter-spacing: 4px; 
+            text-shadow: 0 0 15px var(--gold-glow); animation: logoGlow 2s infinite alternate;
+        }
+        @keyframes logoGlow { from { text-shadow: 0 0 5px var(--gold-glow); } to { text-shadow: 0 0 20px var(--gold); } }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a.offer-link { color: var(--red-offer); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 10%; background: radial-gradient(circle at 30%, #151515 0%, #000 100%);
+        }
+        .hero-text { flex: 1.2; text-align: right; }
+        .hero-text h1 { 
+            font-family: 'Aref Ruqaa', serif; font-size: 70px; color: var(--gold); 
+            line-height: 1.2; margin-bottom: 20px; text-shadow: 0 0 25px rgba(212,175,55,0.4);
+        }
+        .hero-text p { font-size: 24px; color: var(--text-gray); border-right: 4px solid var(--gold); padding-right: 15px; }
+
+        
+        .hero-watch { flex: 0.8; display: flex; justify-content: center; }
+        .clock-outer {
+            width: 350px; height: 350px; border-radius: 50%;
+            background: linear-gradient(145deg, #d4af37, #8e6d31, #222);
+            padding: 10px; box-shadow: 0 0 50px rgba(212,175,55,0.3);
+            position: relative;
+        }
+        .clock-inner { width: 100%; height: 100%; background: #0a0a0a; border-radius: 50%; position: relative; overflow: hidden; }
+        .mark { position: absolute; width: 2px; height: 15px; background: #444; left: 50%; transform-origin: 50% 165px; }
+        .mark.hour { width: 4px; height: 20px; background: var(--gold); }
+        .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; border-radius: 5px; }
+        .h-h { width: 8px; height: 75px; background: #fff; z-index: 3; }
+        .h-m { width: 5px; height: 110px; background: #ddd; z-index: 4; }
+        .h-s { width: 2px; height: 130px; background: var(--red-offer); z-index: 5; }
+
+        
+        .section-box { padding: 100px 8%; position: relative; }
+        .title-eng { font-family: 'Cinzel', serif; text-align: center; font-size: 35px; color: var(--gold); margin-bottom: 60px; letter-spacing: 4px; }
+        
+        .eid-title {
+            font-family: 'Aref Ruqaa', serif; text-align: center; font-size: 60px; color: #fff;
+            text-shadow: 0 0 20px var(--red-offer), 0 0 40px var(--red-offer);
+            margin-bottom: 10px; display: block;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+        
+        .card { 
+            background: var(--card-bg); padding: 40px 30px; border-radius: 20px; text-align: center; 
+            border: 1px solid #1a1a1a; transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); 
+            position: relative; overflow: hidden;
+        }
+        .card:hover { border-color: var(--gold); transform: translateY(-15px); box-shadow: 0 0 20px var(--gold-light); }
+
+        
+        .card::before {
+            content: ''; position: absolute; top: 0; left: -150%; width: 80%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4) 50%, transparent);
+            transform: skewX(-30deg); transition: 0.75s; z-index: 2;
+        }
+        .card:hover::before { left: 150%; }
+
+        .card img { width: 100%; height: 250px; object-fit: contain; margin-bottom: 25px; transition: 0.5s; }
+        .card:hover img { transform: scale(1.05); filter: brightness(1.1); }
+
+        .card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 19px; margin-bottom: 10px; }
+        .card .price { font-size: 22px; font-weight: bold; color: #fff; display: block; margin-bottom: 10px; }
+        .card p { font-size: 14px; color: var(--text-gray); line-height: 1.6; }
+
+        
+        .offer-tag {
+            position: absolute; top: 15px; right: 15px; background: var(--red-offer);
+            color: white; padding: 5px 12px; border-radius: 5px; font-family: 'Cairo'; font-weight: bold; font-size: 12px; z-index: 10;
+        }
+        .old-price { text-decoration: line-through; color: #666; font-size: 16px; margin-left: 10px; }
+
+        
+        footer { padding: 80px 8% 40px; background: #000; border-top: 1px solid #111; text-align: center; }
+        .footer-branch { font-family: 'Cinzel', serif; color: var(--gold); font-size: 26px; margin-bottom: 10px; }
+        .social-btn {
+            width: 60px; height: 60px; border: 1px solid #222; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #666; font-size: 24px; text-decoration: none; margin: 0 10px; transition: 0.4s;
+        }
+        .social-btn:hover { color: var(--gold); border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); transform: translateY(-5px); }
+        .dev-weaver { font-family: 'Great Vibes', cursive; font-size: 22px; color: var(--gold); }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 40px; }
+            .eid-title { font-size: 45px; }
+            .hero { flex-direction: column-reverse; padding: 120px 5% 50px; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">TimeX</div>
+        <ul class="nav-links">
+            <li><a href="#offers" class="offer-link">عيدك عندنا</a></li>
+            <li><a href="#mens">MEN'S</a></li>
+            <li><a href="#womens">WOMEN'S</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-watch">
+            <div class="clock-outer">
+                <div class="clock-inner" id="clockTicks">
+                    <div class="hand h-h" id="hour"></div>
+                    <div class="hand h-m" id="min"></div>
+                    <div class="hand h-s" id="sec"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-text">
+            <h1>دقةٌ سويسرية <br> تلامسُ قمةَ الرقيّ..</h1>
+            <p>لأنّ الوقتَ إرثٌ، اختر ما يليقُ بِمقامك.. <br> اكتشف مجموعتنا الفاخرة لعام 2026.</p>
+        </div>
+    </section>
+
+    <section class="section-box" id="offers" style="background: radial-gradient(circle, #0f0000 0%, #000 100%);">
+        <span class="eid-title">عيدك عندنا</span>
+        <p style="text-align:center; color: var(--text-gray); margin-bottom: 50px;">خصومات حصرية وقطع نادرة بمناسبة عيد الفطر</p>
+        
+        <div class="grid">
+            <div class="card" style="border-color: var(--red-offer);">
+                <div class="offer-tag">خصم العيد</div>
+                <img src="https://th.bing.com/th/id/R.2476a53329641183cc7dd2a8ada36b9e?rik=VM1VIPJy6T58Lg&riu=http%3a%2f%2fwww.watchguys.com%2fcdn%2fshop%2ffiles%2fRolex_GMT_Master_126710GRNR_Bruce_Wayne.png%3fv%3d1726509752&ehk=ZZEAHuRtMj4v2%2bQo4T3VmVCBvTxPzLLODrXIzpKx7jE%3d&risl=&pid=ImgRaw&r=0" alt="Offer">
+                <h3>Rolex GMT-Master ||</h3>
+                <span class="price" style="color: var(--red-offer);">15,000 EGP</span>
+                <span class="old-price">30,000 EGP</span>
+                <p>أناقة تتخطى الزمن ؛ صممت لمن يقدر الفخامة .</p>
+            </div>
+            <div class="card" style="border-color: var(--red-offer);">
+                <div class="offer-tag">خصم العيد</div>
+                <img src="https://purepng.com/public/uploads/large/rolex-cosmograph-daytona-oq6.png" alt="Offer">
+                <h3>Rolex Cosmograph Daytona</h3>
+                <span class="price" style="color: var(--red-offer);">12,000 EGP</span>
+                <span class="old-price">20,000 EGP</span>
+                <p>أناقة رولكس وسحر التعقيد في تصميم ملكي يخطف الأنظار .</p>
+            </div>
+            <div class="card" style="border-color: var(--red-offer);">
+                <div class="offer-tag">خصم العيد</div>
+                <img src="https://watchoso.com/wp-content/uploads/2022/06/Rolex-Daytona.png" alt="Offer">
+                <h3>Rolex-Daytona "panda"</h3>
+                <span class="price" style="color: var(--red-offer);">18,000 EGP</span>
+                <span class="old-price">28,000 EGP</span>
+                <p>أناقة الباندا الرياضية الخالدة</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-box" id="mens">
+        <h2 class="title-eng">MEN'S COLLECTION</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/b33ac907-429e-4179-b6c2-05cb65106416.png?d=600x600" alt="Men Watch">
+                <h3>Rolex GMT-Master ||</h3>
+                <span class="price">12,000 EGP</span>
+                <p>"تناغم الأزرق و الأسود في اصدار يفيض بالفخامة"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/e464ebc7-4988-4a2d-bae0-3180578225a2.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Datejust 41 white Dial</h3>
+                <span class="price">10,000 EGP</span>
+                <p>"نقاء الأبيض و فخامة التصميم .. حضور طاغي "</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/2559f2d4-1257-497b-9339-8b682c89f240.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Datejust 41</h3>
+                <span class="price">8,000 EGP</span>
+                <p>" كلاسيكية تتحدث عنك .. البساطة في أبهى صورها"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/38d018eb-c295-4a5f-87c4-319bab85ec93.png?d=600x600" alt="Men Watch">
+                <h3>Rolex GMT-Master ||</h3>
+                <span class="price">15,750 EGP</span>
+                <p>"سحر اللونين في تصميم يخطف الأنظار"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/4e3c2dd2-ca1e-44cc-ac98-21ecfcd5d141.png?d=600x600" alt="Men Watch">
+                <h3>Rolex-Daytona (Black Dial)</h3>
+                <span class="price">18,000 EGP</span>
+                <p>" سيد الوقت و عنوان الأناقة الرياضية"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/6a0819c3-c68e-44ef-ba88-7c0a784ab9c1.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Explorer ||</h3>
+                <span class="price">9,000 EGP</span>
+                <p>" رفيقك المثالي في أصعب الظروف و المغامرات"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/a9de0844-d58b-4f0d-96e7-9f097835b559.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Oyster Perpetual</h3>
+                <span class="price">7,500 EGP</span>
+                <p>" بساطة التصميم بلمسة لونية جريئة"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/41ce968e-6f61-4d68-81bb-b5ad31b7740d.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Datejust 36</Datalist></h3>
+                <span class="price">14,000 EGP</span>
+                <p>" القياس الكلاسيكي المثالي لكل الأجيال"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/117dc334-a2dd-4330-bceb-6ffd3aa23367.png?d=600x600" alt="Men Watch">
+                <h3>Rolex GMT-Master ||</h3>
+                <span class="price">15,000 EGP</span>
+                <p>"فخامة السفر و أناقة التفاصيل في ساعة واحدة"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/022e4c44-822a-40dc-ad94-7ef3eb7cd0a8.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Datejust 41 </h3>
+                <span class="price">12,000 EGP</span>
+                <p>"لمسة من الذهب تعطي دفئا و رقيا علي معصمك "</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/d67bec45-182d-4d27-aabe-7207be85b932.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Sea-Dweller</h3>
+                <span class="price">9,000 EGP</span>
+                <p>"القوة و الصلابة في مواجهة أصعب الظروف"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/80e75833-453e-4141-a80e-c812cc7480c6.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Yacht-Master 42 </h3>
+                <span class="price">14,000 EGP</span>
+                <p>" فخامة الذهب الأبيض في قالب رياضي عصري"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/d28cf68b-4b1b-4a5b-a6c3-a95939577572.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Pilot Watch </h3>
+                <span class="price">4,500 EGP</span>
+                <p>"عراقة التصميم الألماني لعشاق ساعات الطيارين"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/daeed2a0-b590-4cbf-a97c-d25acb122575.png?d=600x600" alt="Men Watch">
+                <h3>Cantier Sentos Large </h3>
+                <span class="price">5,000 EGP</span>
+                <p>" هندسة فرنسية و أناقة مربعة تتحدى الزمن"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/77a6930c-621c-49b1-9c64-f806db9aea6d.png?d=600x600" alt="Men Watch">
+                <h3>Tudor Black Bay 41 </h3>
+                <span class="price">3,000 EGP</span>
+                <p>" عراقة الماضي بلمسة عصرية... سحر اللون العنابي لا يقاوم "</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/fff41bec-3dd5-4bf3-bf76-62011a52d5ac.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Yacht-Master|| </h3>
+                <span class="price">12,000 EGP</span>
+                <p>" قبطان البحار و عنوان الفخامة الرياضية الجريئة"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/bfa0367b-e3d6-4c9d-9983-ebb9c238d592.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Submariner </h3>
+                <span class="price">8,750 EGP</span>
+                <p>" الأصل الذي لا ينافس... هيبة السوبمارينر السوداء"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/a8316dc5-91e7-43cc-ab1d-ad28a5ddfb07.png?d=600x600" alt="Men Watch">
+                <h3>Rolex Daytona (White Gold) </h3>
+                <span class="price">15,000 EGP</span>
+                <p>"ساعةالصفوة.. حيث تتلقى الدقة بالفخامة المطلقة "</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/c4caadbe-d93e-43a3-9cad-ecd4a86b502d.png?d=600x600" alt="Men Watch">
+                <h3>Cartier Santos-Dumont </h3>
+                <span class="price">4,500 EGP</span>
+                <p>" الرقي الفرنسي في أرقي صورة.. أناقة لا تحتاج لتعريف"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/ac75f208-41fa-4609-91c4-b84d96e5bed5.png?d=600x600" alt="Men Watch">
+                <h3>Breitling Navitimer </h3>
+                <span class="price">6,000 EGP</span>
+                <p>"لمسة عصرية لعشاق الطيران .. تميز بمينا خضراء تخطف الأنظار"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/96210eab-6580-4666-b940-5b2694176404.png?d=600x600" alt="Men Watch">
+                <h3>Cartier Santos Large </h3>
+                <span class="price">5,500 EGP</span>
+                <p>" أناقة اللون الأزرق الملكي في تصميم كارتييه الأيقوني"</p>
+            </div>
+    
+
+
+
+
+
+
+
+        </div>
+    </section>
+
+    <section class="section-box" id="womens" style="background:#020202">
+        <h2 class="title-eng">WOMEN'S COLLECTION</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/612754c0-58fa-4fee-aa8d-69052ff4e791.png" alt="Lady Watch">
+                <h3>Rolex-Daytona</h3>
+                <span class="price">16,000 EGP</span>
+                <p>خارج حدود الأرض ... فخامة مينا النيزك في ساعة دايتونا الأسطورية"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/5923533f-8736-437b-b629-0f7f74082846.png?d=600x600" alt="Lady Watch">
+                <h3>Rolex Ladies Datejust</h3>
+                <span class="price">12,000 EGP </span>
+                <p>"رقة وأناقة تدوم للأبد."</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/b77f1c4d-b609-44f9-abbd-0cbeeeb92e70.png?d=600x600" alt="Lady Watch">
+                <h3>Lady Datejust 26</h3>
+                <span class="price">8,000 EGP</span>
+                <P>"شياكتك مش هتكل غير عندنا"</p>
+            </div>
+              <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/ce34f803-85bc-4cf2-86a3-a2e7e11c0aae.png?d=600x600" alt="Lady Watch">
+                <h3>Rolex Datejust</h3>
+                <span class="price">7,500 EGP</span>
+                <P>"لمعان في معصم اليد وفي عيون الأخرون"</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn.watchcharts.com/removebg/943e63c5-917b-4d86-b50b-5aaa50fd6534.png?d=600x600" alt="Lady Watch">
+                <h3>Lady Datejust</h3>
+                <span class="price">4,500 EGP</span>
+                <P>"بريق مع لمعان ذهبي"</p>
+            </div>
+            <div class="card">
+             <img src="https://cdn.watchcharts.com/removebg/657cc5b6-0719-4fdf-92a6-bafe727046a5.png?d=600x600" alt="Lady Watch">
+                <h3>Lady Datejust</h3>
+                <span class="price">5,000 EGP</span>
+                <P>"السر عندنا احنا و بس"</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="footer-branch">" ساعتك بتحكي عنك ... اختارها صح "</h2>
+        <div class="social-icons">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div style="font-size:12px; color:#444">Designed by <span class="dev-weaver">Web Weaver</span></div>
+        <div style="font-size:10px; color:#333; margin-top:5px;">© 2026 ROLEX EGYPT | ALL RIGHTS RESERVED @</div>
+    </footer>
+
+    <script>
+        const ticks = document.getElementById('clockTicks');
+        for (let i = 0; i < 60; i++) {
+            const m = document.createElement('div');
+            m.className = i % 5 === 0 ? 'mark hour' : 'mark';
+            m.style.transform = `translateX(-50%) rotate(${i * 6}deg)`;
+            ticks.appendChild(m);
+        }
+        function update() {
+            const n = new Date();
+            const e = new Date(n.toLocaleString("en-US", {timeZone: "Africa/Cairo"}));
+            document.getElementById('sec').style.transform = `translateX(-50%) rotate(${e.getSeconds() * 6}deg)`;
+            document.getElementById('min').style.transform = `translateX(-50%) rotate(${e.getMinutes() * 6}deg)`;
+            document.getElementById('hour').style.transform = `translateX(-50%) rotate(${e.getHours() * 30 + e.getMinutes()/2}deg)`;
+        }
+        setInterval(update, 1000); update();
+    </script>
+</body>
+</html>
